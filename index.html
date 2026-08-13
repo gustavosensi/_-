@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>⚡ 𝗨𝗟𝗧𝗥𝗔 𝗣𝗘𝗥𝗙𝗢𝗥𝗠𝗔𝗡𝗖𝗘 𝗙𝗙 ⚡</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    margin:0;
+    padding:15px;
+    background:#070707;
+    color:white;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    margin:auto;
+    background:#101010;
+    border:1px solid #ff2020;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 30px #ff000033;
+}
+
+h1{
+    text-align:center;
+    color:#ff2020;
+    font-size:25px;
+    margin:5px 0 10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#aaa;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#181818;
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:15px;
+}
+
+.card h2{
+    color:#ff3030;
+    font-size:18px;
+    margin-top:0;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid #292929;
+}
+
+.row:last-child{
+    border-bottom:none;
+}
+
+.value{
+    color:#fff;
+    font-weight:bold;
+    text-align:right;
+}
+
+.dica{
+    background:#222;
+    border-left:3px solid #ff2020;
+    border-radius:7px;
+    padding:11px;
+    margin:8px 0;
+    color:#ddd;
+    line-height:1.45;
+}
+
+button{
+    width:100%;
+    border:none;
+    border-radius:11px;
+    padding:15px;
+    margin-top:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.gerar{
+    background:#e60000;
+    color:white;
+}
+
+.copiar{
+    background:#252525;
+    color:white;
+    border:1px solid #444;
+}
+
+.footer{
+    text-align:center;
+    color:#666;
+    font-size:12px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚡ 𝗨𝗟𝗧𝗥𝗔 𝗣𝗘𝗥𝗙𝗢𝗥𝗠𝗔𝗡𝗖𝗘 𝗙𝗙 ⚡</h1>
+
+<div class="subtitle">
+Gerador de Sensibilidade • DPI • Botão • Performance
+</div>
+
+
+<!-- SENSIBILIDADE -->
+
+<div class="card">
+
+<h2>🎯 Sensibilidade</h2>
+
+<div class="row">
+<span>Geral</span>
+<span class="value" id="geral">---</span>
+</div>
+
+<div class="row">
+<span>Ponto Vermelho</span>
+<span class="value" id="red">---</span>
+</div>
+
+<div class="row">
+<span>Mira 2x</span>
+<span class="value" id="m2">---</span>
+</div>
+
+<div class="row">
+<span>Mira 4x</span>
+<span class="value" id="m4">---</span>
+</div>
+
+<div class="row">
+<span>AWM</span>
+<span class="value" id="awm">---</span>
+</div>
+
+<div class="row">
+<span>Olhadinha</span>
+<span class="value" id="olha">---</span>
+</div>
+
+</div>
+
+
+<!-- BOTÃO -->
+
+<div class="card">
+
+<h2>🔘 Tamanho do botão</h2>
+
+<div class="row">
+<span>Botão de tiro</span>
+<span class="value" id="botao">---</span>
+</div>
+
+<div class="row">
+<span>Transparência</span>
+<span class="value" id="transparencia">---</span>
+</div>
+
+</div>
+
+
+<!-- DPI -->
+
+<div class="card">
+
+<h2>📱 DPI</h2>
+
+<div class="row">
+<span>DPI recomendada</span>
+<span class="value" id="dpi">---</span>
+</div>
+
+<div class="row">
+<span>Perfil</span>
+<span class="value" id="perfil">---</span>
+</div>
+
+</div>
+
+
+<!-- CONFIGURAÇÕES -->
+
+<div class="card">
+
+<h2>⚙️ Configurações aleatórias do FF</h2>
+
+<div class="row">
+<span>Gráficos</span>
+<span class="value" id="graficos">---</span>
+</div>
+
+<div class="row">
+<span>FPS</span>
+<span class="value" id="fps">---</span>
+</div>
+
+<div class="row">
+<span>Sombras</span>
+<span class="value" id="sombras">---</span>
+</div>
+
+<div class="row">
+<span>Alta resolução</span>
+<span class="value" id="resolucao">---</span>
+</div>
+
+<div class="row">
+<span>Filtro</span>
+<span class="value" id="filtro">---</span>
+</div>
+
+</div>
+
+
+<!-- DICAS -->
+
+<div class="card">
+
+<h2>🚀 Dicas para melhorar o desempenho</h2>
+
+<div id="dicas"></div>
+
+</div>
+
+
+<button class="gerar" onclick="gerar()">
+🎲 GERAR NOVA CONFIGURAÇÃO
+</button>
+
+<button class="copiar" onclick="copiar()">
+📋 COPIAR CONFIGURAÇÃO
+</button>
+
+<div class="footer">
+⚡ ULTRA PERFORMANCE FF ⚡
+</div>
+
+</div>
+
+
+<script>
+
+function aleatorio(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function escolher(lista){
+    return lista[Math.floor(Math.random()*lista.length)];
+}
+
+
+function gerar(){
+
+    /* SENSIBILIDADE */
+
+    document.getElementById("geral").innerText =
+        aleatorio(90,200);
+
+    document.getElementById("red").innerText =
+        aleatorio(80,190);
+
+    document.getElementById("m2").innerText =
+        aleatorio(70,180);
+
+    document.getElementById("m4").innerText =
+        aleatorio(60,170);
+
+    document.getElementById("awm").innerText =
+        aleatorio(40,150);
+
+    document.getElementById("olha").innerText =
+        aleatorio(80,200);
+
+
+    /* BOTÃO */
+
+    document.getElementById("botao").innerText =
+        aleatorio(30,60) + "%";
+
+    document.getElementById("transparencia").innerText =
+        aleatorio(40,80) + "%";
+
+
+    /* DPI */
+
+    document.getElementById("dpi").innerText =
+        aleatorio(400,800);
+
+    document.getElementById("perfil").innerText =
+        escolher([
+            "Equilibrado",
+            "Precisão",
+            "Resposta rápida",
+            "Controle"
+        ]);
+
+
+    /* CONFIGURAÇÕES */
+
+    document.getElementById("graficos").innerText =
+        escolher([
+            "Suave",
+            "Padrão"
+        ]);
+
+    document.getElementById("fps").innerText =
+        escolher([
+            "60 FPS",
+            "90 FPS",
+            "120 FPS"
+        ]);
+
+    document.getElementById("sombras").innerText =
+        escolher([
+            "Desligadas",
+            "Ligadas"
+        ]);
+
+    document.getElementById("resolucao").innerText =
+        escolher([
+            "Desligada",
+            "Ligada"
+        ]);
+
+    document.getElementById("filtro").innerText =
+        escolher([
+            "Clássico",
+            "Padrão",
+            "Vivo"
+        ]);
+
+
+    /* DICAS */
+
+    let listaDicas = [
+
+        "Feche aplicativos em segundo plano para liberar memória e reduzir possíveis travamentos.",
+
+        "Se o aparelho estiver quente, faça uma pausa. O calor pode causar redução de desempenho.",
+
+        "Se houver queda de FPS, experimente reduzir a qualidade gráfica para priorizar estabilidade.",
+
+        "Mantenha espaço livre no armazenamento para evitar que o aparelho fique sobrecarregado.",
+
+        "Mantenha o Free Fire atualizado para receber correções e melhorias.",
+
+        "Evite deixar vários aplicativos pesados abertos enquanto joga.",
+
+        "Reiniciar o aparelho antes de uma sessão pode ajudar quando muitos processos ficaram acumulados.",
+
+        "Teste as configurações aos poucos e mantenha a combinação que apresentar melhor estabilidade no seu aparelho.",
+
+        "Evite usar configurações gráficas muito altas se o dispositivo não conseguir manter FPS estável."
+
+    ];
+
+    let selecionadas = [];
+
+    while(selecionadas.length < 5){
+
+        let dica = escolher(listaDicas);
+
+        if(!selecionadas.includes(dica)){
+            selecionadas.push(dica);
+        }
+
+    }
+
+    document.getElementById("dicas").innerHTML =
+        selecionadas.map(function(dica){
+            return '<div class="dica">💡 ' + dica + '</div>';
+        }).join("");
+
+}
+
+
+/* COPIAR */
+
+function copiar(){
+
+    let texto = `
+⚡ 𝗨𝗟𝗧𝗥𝗔 𝗣𝗘𝗥𝗙𝗢𝗥𝗠𝗔𝗡𝗖𝗘 𝗙𝗙 ⚡
+
+🎯 SENSIBILIDADE
+
+Geral: ${document.getElementById("geral").innerText}
+Ponto Vermelho: ${document.getElementById("red").innerText}
+Mira 2x: ${document.getElementById("m2").innerText}
+Mira 4x: ${document.getElementById("m4").innerText}
+AWM: ${document.getElementById("awm").innerText}
+Olhadinha: ${document.getElementById("olha").innerText}
+
+🔘 BOTÃO
+
+Tamanho: ${document.getElementById("botao").innerText}
+Transparência: ${document.getElementById("transparencia").innerText}
+
+📱 DPI
+
+DPI: ${document.getElementById("dpi").innerText}
+Perfil: ${document.getElementById("perfil").innerText}
+
+⚙️ CONFIGURAÇÕES
+
+Gráficos: ${document.getElementById("graficos").innerText}
+FPS: ${document.getElementById("fps").innerText}
+Sombras: ${document.getElementById("sombras").innerText}
+Alta resolução: ${document.getElementById("resolucao").innerText}
+Filtro: ${document.getElementById("filtro").innerText}
+`;
+
+    navigator.clipboard.writeText(texto)
+    .then(function(){
+        alert("✅ Configuração copiada!");
+    })
+    .catch(function(){
+        alert("⚠️ Não foi possível copiar automaticamente.");
+    });
+}
+
+
+/* GERA AO ABRIR */
+
+gerar();
+
+</script>
+
+</body>
+</html>
